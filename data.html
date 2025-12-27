@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Наши программы помощи, волонтеры, пожертвования и получившие помощь">
+    <title>Наши проекты | Фонд "Доброе сердце"</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❤️</span>
+                <span class="logo-text">Доброе сердце</span>
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="data.html" class="nav-link active">Наши проекты</a></li>
+                <li><a href="dashboard.html" class="nav-link">Управление</a></li>
+                <li><a href="auth.html" class="nav-link btn-login">Войти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content data-page">
+        <div class="container">
+            <div class="data-header">
+                <h1 class="data-title">Наши проекты и активность</h1>
+                <p class="data-subtitle">Ознакомьтесь с нашими программами помощи, волонтерами и пожертвованиями</p>
+            </div>
+
+            <div class="data-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию или описанию...">
+                    <button class="search-btn" id="searchBtn">
+                        <span class="search-icon">🔍</span>
+                    </button>
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">Все категории</option>
+                        <option value="programs">Программы помощи</option>
+                        <option value="volunteers">Волонтеры</option>
+                        <option value="donations">Пожертвования</option>
+                        <option value="recipients">Получившие помощь</option>
+                    </select>
+                    
+                    <select id="statusFilter" class="filter-select">
+                        <option value="all">Все статусы</option>
+                        <option value="active">Активные</option>
+                        <option value="completed">Завершенные</option>
+                        <option value="planned">Запланированные</option>
+                    </select>
+                    
+                    <button class="btn btn-secondary" id="resetFilters">Сбросить фильтры</button>
+                </div>
+            </div>
+
+ 
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="cards">
+                    <span class="view-icon">📄</span>
+                    Карточки
+                </button>
+                <button class="view-btn" data-view="table">
+                    <span class="view-icon">📊</span>
+                    Таблица
+                </button>
+            </div>
+
+     
+            <div class="cards-view active" id="cardsView">
+                <div class="cards-grid">
+           
+                    <div class="card program-card" data-category="programs" data-status="active">
+                        <div class="card-header">
+                            <span class="card-category">Программа помощи</span>
+                            <span class="card-status active">Активна</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Помощь детям-сиротам</h3>
+                            <p class="card-description">Обеспечение детей из детских домов всем необходимым: одеждой, обувью, учебными принадлежностями.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <span class="stat-label">Бюджет:</span>
+                                    <span class="stat-value">₽2,500,000</span>
+                                </div>
+                                <div class="card-stat">
+                                    <span class="stat-label">Помогли:</span>
+                                    <span class="stat-value">320 детей</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-date">Начало: 15.01.2023</div>
+                            <a href="#" class="card-link">Подробнее →</a>
+                        </div>
+                    </div>
+
+                    <div class="card program-card" data-category="programs" data-status="active">
+                        <div class="card-header">
+                            <span class="card-category">Программа помощи</span>
+                            <span class="card-status active">Активна</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Поддержка пожилых людей</h3>
+                            <p class="card-description">Регулярная помощь одиноким пожилым людям: доставка продуктов, медикаментов, социальное сопровождение.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <span class="stat-label">Бюджет:</span>
+                                    <span class="stat-value">₽1,800,000</span>
+                                </div>
+                                <div class="card-stat">
+                                    <span class="stat-label">Помогли:</span>
+                                    <span class="stat-value">150 человек</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-date">Начало: 10.03.2023</div>
+                            <a href="#" class="card-link">Подробнее →</a>
+                        </div>
+                    </div>
+
+     
+                    <div class="card volunteer-card" data-category="volunteers" data-status="active">
+                        <div class="card-header">
+                            <span class="card-category">Волонтер</span>
+                            <span class="card-status active">Активен</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Иванова Анна Сергеевна</h3>
+                            <p class="card-description">Волонтер с 2021 года. Специализируется на работе с детьми. Проводит творческие мастер-классы.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <span class="stat-label">Направление:</span>
+                                    <span class="stat-value">Работа с детьми</span>
+                                </div>
+                                <div class="card-stat">
+                                    <span class="stat-label">В фонде:</span>
+                                    <span class="stat-value">2 года</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-date">С нами с: 15.06.2021</div>
+                            <div class="card-rating">⭐ 4.9</div>
+                        </div>
+                    </div>
+
+                    <div class="card donation-card" data-category="donations" data-status="completed">
+                        <div class="card-header">
+                            <span class="card-category">Пожертвование</span>
+                            <span class="card-status completed">Завершено</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Корпоративное пожертвование</h3>
+                            <p class="card-description">Пожертвование от компании "ТехноПром" на программу помощи детям-сиротам.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <span class="stat-label">Сумма:</span>
+                                    <span class="stat-value">₽500,000</span>
+                                </div>
+                                <div class="card-stat">
+                                    <span class="stat-label">Тип:</span>
+                                    <span class="stat-value">Корпоративный</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-date">Дата: 25.05.2023</div>
+                            <div class="card-program">Дети-сироты</div>
+                        </div>
+                    </div>
+
+         
+                    <div class="card recipient-card" data-category="recipients" data-status="completed">
+                        <div class="card-header">
+                            <span class="card-category">Получивший помощь</span>
+                            <span class="card-status completed">Завершено</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Семья Петровых</h3>
+                            <p class="card-description">Многодетная семья, получившая материальную помощь и продукты в трудной жизненной ситуации.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <span class="stat-label">Категория:</span>
+                                    <span class="stat-value">Многодетная семья</span>
+                                </div>
+                                <div class="card-stat">
+                                    <span class="stat-label">Помощь:</span>
+                                    <span class="stat-value">Материальная</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-date">Получено: 12.06.2023</div>
+                            <div class="card-program">Экстренная помощь</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+   
+            <div class="table-view" id="tableView">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Тип</th>
+                                <th>Название/ФИО</th>
+                                <th>Описание</th>
+                                <th>Статус</th>
+                                <th>Детали</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                     
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+      
+            <div class="pagination">
+                <button class="pagination-btn prev" disabled>← Назад</button>
+                <div class="pagination-pages">
+                    <button class="pagination-page active">1</button>
+                    <button class="pagination-page">2</button>
+                    <button class="pagination-page">3</button>
+                    <span class="pagination-ellipsis">...</span>
+                    <button class="pagination-page">10</button>
+                </div>
+                <button class="pagination-btn next">Вперёд →</button>
+                <div class="pagination-info">
+                    Показано <span id="shownItems">5</span> из <span id="totalItems">48</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-icon">❤️</span>
+                        <span class="logo-text">Доброе сердце</span>
+                    </a>
+                    <p class="footer-description">Благотворительный фонд помощи нуждающимся с 2013 года.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@dobroe-serdce.ru">info@dobroe-serdce.ru</a></li>
+                        <li>г. Новосибирск, ул. Добрая, д. 15</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="data.html">Наши проекты</a></li>
+                        <li><a href="dashboard.html">Панель управления</a></li>
+                        <li><a href="auth.html">Вход/Регистрация</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Благотворительный фонд "Доброе сердце". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

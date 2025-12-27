@@ -1,0 +1,35 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  charity-app:
+    build: .
+    container_name: charity-fund-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - charity-network
+
+  # Пример с базой данных (если добавите бэкенд)
+  # mongodb:
+  #   image: mongo:latest
+  #   container_name: charity-mongodb
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongodb_data:/data/db
+  #   networks:
+  #     - charity-network
+
+networks:
+  charity-network:
+    driver: bridge
+
+# volumes:
+#   mongodb_data:

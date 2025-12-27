@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Вход и регистрация в системе управления благотворительным фондом">
+    <title>Вход и регистрация | Фонд "Доброе сердце"</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❤️</span>
+                <span class="logo-text">Доброе сердце</span>
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="data.html" class="nav-link">Наши проекты</a></li>
+                <li><a href="dashboard.html" class="nav-link">Управление</a></li>
+                <li><a href="auth.html" class="nav-link btn-login active">Войти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content auth-page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Вход</button>
+                    <button class="auth-tab" data-tab="register">Регистрация</button>
+                </div>
+
+                <form id="loginForm" class="auth-form active" novalidate>
+                    <h2 class="auth-title">Вход в систему</h2>
+                    
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">Электронная почта</label>
+                        <input type="email" id="loginEmail" class="form-input" required placeholder="your@email.com">
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Пароль</label>
+                        <input type="password" id="loginPassword" class="form-input" required placeholder="Введите пароль">
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkbox-custom"></span>
+                            Запомнить меня
+                        </label>
+                        <a href="#" class="forgot-password">Забыли пароль?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Войти</button>
+                    
+                    <div class="auth-divider">
+                        <span>или войти с помощью</span>
+                    </div>
+                    
+                    <div class="social-auth">
+                        <button type="button" class="btn-social google">
+                            <span class="social-icon">G</span>
+                            Google
+                        </button>
+                        <button type="button" class="btn-social facebook">
+                            <span class="social-icon">f</span>
+                            Facebook
+                        </button>
+                    </div>
+                </form>
+
+              
+                <form id="registerForm" class="auth-form" novalidate>
+                    <h2 class="auth-title">Регистрация</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="registerFirstName" class="form-label">Имя</label>
+                            <input type="text" id="registerFirstName" class="form-input" required placeholder="Иван">
+                            <div class="error-message" id="registerFirstNameError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerLastName" class="form-label">Фамилия</label>
+                            <input type="text" id="registerLastName" class="form-input" required placeholder="Иванов">
+                            <div class="error-message" id="registerLastNameError"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail" class="form-label">Электронная почта</label>
+                        <input type="email" id="registerEmail" class="form-input" required placeholder="your@email.com">
+                        <div class="error-message" id="registerEmailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPhone" class="form-label">Телефон</label>
+                        <input type="tel" id="registerPhone" class="form-input" required placeholder="+7 (999) 123-45-67">
+                        <div class="error-message" id="registerPhoneError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword" class="form-label">Пароль</label>
+                        <input type="password" id="registerPassword" class="form-input" required placeholder="Не менее 8 символов">
+                        <div class="error-message" id="registerPasswordError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword" class="form-label">Подтверждение пароля</label>
+                        <input type="password" id="registerConfirmPassword" class="form-input" required placeholder="Повторите пароль">
+                        <div class="error-message" id="registerConfirmPasswordError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <span class="checkbox-custom"></span>
+                            Я согласен с <a href="#" class="terms-link">условиями использования</a> и <a href="#" class="terms-link">политикой конфиденциальности</a>
+                        </label>
+                        <div class="error-message" id="acceptTermsError"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+                </form>
+
+             
+                <div id="authNotification" class="notification hidden">
+                    <span class="notification-icon">!</span>
+                    <span class="notification-text"></span>
+                    <button class="notification-close" aria-label="Закрыть уведомление">&times;</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-icon">❤️</span>
+                        <span class="logo-text">Доброе сердце</span>
+                    </a>
+                    <p class="footer-description">Благотворительный фонд помощи нуждающимся с 2013 года.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@dobroe-serdce.ru">info@dobroe-serdce.ru</a></li>
+                        <li>г. Новосибирск, ул. Добрая, д. 15</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="data.html">Наши проекты</a></li>
+                        <li><a href="dashboard.html">Панель управления</a></li>
+                        <li><a href="auth.html">Вход/Регистрация</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Благотворительный фонд "Доброе сердце". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

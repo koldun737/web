@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Панель управления данными благотворительного фонда">
+    <title>Панель управления | Фонд "Доброе сердце"</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❤️</span>
+                <span class="logo-text">Доброе сердце</span>
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="data.html" class="nav-link">Наши проекты</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Управление</a></li>
+                <li class="user-menu">
+                    <button class="user-btn" id="userMenuBtn">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">Администратор</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item">Профиль</a>
+                        <a href="#" class="dropdown-item">Настройки</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item logout" id="logoutBtn">Выйти</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content dashboard-page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Панель управления</h1>
+                <p class="dashboard-subtitle">Управление данными благотворительного фонда</p>
+            </div>
+
+    
+            <div id="dashboardNotification" class="notification hidden">
+                <span class="notification-icon">✓</span>
+                <span class="notification-text"></span>
+                <button class="notification-close" aria-label="Закрыть уведомление">&times;</button>
+            </div>
+
+        
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab active" data-tab="programs">Программы помощи</button>
+                <button class="dashboard-tab" data-tab="volunteers">Волонтеры</button>
+                <button class="dashboard-tab" data-tab="donations">Пожертвования</button>
+                <button class="dashboard-tab" data-tab="recipients">Получившие помощь</button>
+            </div>
+
+        
+            <div class="dashboard-content">
+                
+                <div class="tab-content active" id="programsTab">
+                    <div class="crud-header">
+                        <h2>Программы помощи</h2>
+                        <button class="btn btn-primary" id="addProgramBtn">
+                            <span class="btn-icon">+</span>
+                            Добавить программу
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Описание</th>
+                                    <th>Бюджет</th>
+                                    <th>Статус</th>
+                                    <th>Дата создания</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="programsTableBody">
+                              
+                            </tbody>
+                        </table>
+                    </div>
+
+                   
+                    <div class="pagination">
+                        <button class="pagination-btn prev" disabled>← Назад</button>
+                        <div class="pagination-pages">
+                            <button class="pagination-page active">1</button>
+                            <button class="pagination-page">2</button>
+                            <button class="pagination-page">3</button>
+                        </div>
+                        <button class="pagination-btn next">Вперёд →</button>
+                    </div>
+                </div>
+
+              
+                <div class="tab-content" id="volunteersTab">
+                    <div class="crud-header">
+                        <h2>Волонтеры</h2>
+                        <button class="btn btn-primary" id="addVolunteerBtn">
+                            <span class="btn-icon">+</span>
+                            Добавить волонтера
+                        </button>
+                    </div>
+
+                    
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ФИО</th>
+                                    <th>Email</th>
+                                    <th>Телефон</th>
+                                    <th>Направление</th>
+                                    <th>Статус</th>
+                                    <th>Дата регистрации</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="volunteersTableBody">
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                
+                <div class="tab-content" id="donationsTab">
+                    <div class="crud-header">
+                        <h2>Пожертвования</h2>
+                        <button class="btn btn-primary" id="addDonationBtn">
+                            <span class="btn-icon">+</span>
+                            Добавить пожертвование
+                        </button>
+                    </div>
+
+                
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Жертвователь</th>
+                                    <th>Сумма</th>
+                                    <th>Программа</th>
+                                    <th>Тип</th>
+                                    <th>Дата</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donationsTableBody">
+                             
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                
+                <div class="tab-content" id="recipientsTab">
+                    <div class="crud-header">
+                        <h2>Получившие помощь</h2>
+                        <button class="btn btn-primary" id="addRecipientBtn">
+                            <span class="btn-icon">+</span>
+                            Добавить получателя
+                        </button>
+                    </div>
+
+               
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ФИО</th>
+                                    <th>Категория</th>
+                                    <th>Программа</th>
+                                    <th>Помощь оказана</th>
+                                    <th>Дата получения</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recipientsTableBody">
+                             
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+  
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Добавить запись</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="modalForm" novalidate>
+               
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">Отмена</button>
+                <button class="btn btn-primary" id="modalSubmit">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="modal-overlay hidden" id="confirmModalOverlay">
+        <div class="modal confirm-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Подтверждение удаления</h3>
+                <button class="modal-close" id="confirmModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Вы уверены, что хотите удалить эту запись? Это действие нельзя отменить.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="confirmCancel">Отмена</button>
+                <button class="btn btn-danger" id="confirmDelete">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-icon">❤️</span>
+                        <span class="logo-text">Доброе сердце</span>
+                    </a>
+                    <p class="footer-description">Благотворительный фонд помощи нуждающимся с 2013 года.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@dobroe-serdce.ru">info@dobroe-serdce.ru</a></li>
+                        <li>г. Новосибирск, ул. Добрая, д. 15</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="data.html">Наши проекты</a></li>
+                        <li><a href="dashboard.html">Панель управления</a></li>
+                        <li><a href="auth.html">Вход/Регистрация</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Благотворительный фонд "Доброе сердце". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

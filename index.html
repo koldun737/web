@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Некоммерческий фонд помощи нуждающимся. Помощь детям, пожилым людям и семьям в трудной жизненной ситуации.">
+    <meta name="keywords" content="благотворительность, помощь, фонд, волонтеры, пожертвования">
+    <meta name="author" content="Благотворительный фонд 'Доброе сердце'">
+    <title>Благотворительный фонд "Доброе сердце" | Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❤️</span>
+                <span class="logo-text">Доброе сердце</span>
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Главная</a></li>
+                <li><a href="data.html" class="nav-link">Наши проекты</a></li>
+                <li><a href="dashboard.html" class="nav-link">Управление</a></li>
+                <li><a href="auth.html" class="nav-link btn-login">Войти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Помогаем тем, кто в этом нуждается</h1>
+                <p class="hero-subtitle">Благотворительный фонд "Доброе сердце" уже более 10 лет оказывает помощь детям, пожилым людям и семьям в трудной жизненной ситуации.</p>
+                <div class="hero-buttons">
+                    <a href="auth.html?action=register" class="btn btn-primary">Присоединиться</a>
+                    <a href="data.html" class="btn btn-secondary">Наши проекты</a>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="stats">
+            <div class="container">
+                <h2 class="section-title">Наша помощь в цифрах</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">1,250+</div>
+                        <div class="stat-label">волонтеров</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5,780+</div>
+                        <div class="stat-label">получили помощь</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">₽12.5M+</div>
+                        <div class="stat-label">собрано средств</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">программы помощи</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <h2 class="section-title">О нашем фонде</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Фонд "Доброе сердце" — это некоммерческая организация, созданная для оказания системной помощи людям, оказавшимся в сложных жизненных обстоятельствах.</p>
+                        <p>Мы реализуем программы в области здравоохранения, образования, социальной поддержки и экстренной помощи.</p>
+                        <p>Наша миссия — сделать мир добрее, помогая тем, кто больше всего в этом нуждается.</p>
+                    </div>
+                    <div class="about-image">
+
+                        <img src="images/team.png" alt="Команда благотворительного фонда 'Доброе сердце'" class="team-photo">
+                        <div class="image-caption">Наша команда волонтеров</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+  
+        <section class="team">
+            <div class="container">
+                <h2 class="section-title">Наша команда</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <div class="photo-placeholder">👨‍⚕️</div>
+                        </div>
+                        <h3 class="member-name">Иван Петров</h3>
+                        <p class="member-role">Основатель и директор</p>
+                        <p class="member-bio">Более 15 лет опыта в благотворительности. Основал фонд в 2013 году.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <div class="photo-placeholder">👩‍⚕️</div>
+                        </div>
+                        <h3 class="member-name">Анна Сидорова</h3>
+                        <p class="member-role">Координатор программ</p>
+                        <p class="member-bio">Курирует все программы помощи и работу волонтеров.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <div class="photo-placeholder">👨‍💼</div>
+                        </div>
+                        <h3 class="member-name">Сергей Козлов</h3>
+                        <p class="member-role">Финансовый директор</p>
+                        <p class="member-bio">Отвечает за прозрачность использования средств и отчетность.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <div class="photo-placeholder">👩‍💻</div>
+                        </div>
+                        <h3 class="member-name">Мария Иванова</h3>
+                        <p class="member-role">PR-менеджер</p>
+                        <p class="member-bio">Занимается привлечением внимания к проектам фонда.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+ 
+        <section class="cta">
+            <div class="container">
+                <h2 class="section-title">Хотите помочь?</h2>
+                <p>Присоединяйтесь к нашей команде волонтеров или сделайте пожертвование для поддержки наших программ.</p>
+                <div class="cta-buttons">
+                    <a href="auth.html?action=register" class="btn btn-primary">Стать волонтером</a>
+                    <a href="dashboard.html" class="btn btn-secondary">Сделать пожертвование</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-icon">❤️</span>
+                        <span class="logo-text">Доброе сердце</span>
+                    </a>
+                    <p class="footer-description">Благотворительный фонд помощи нуждающимся с 2013 года.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@dobroe-serdce.ru">info@dobroe-serdce.ru</a></li>
+                        <li>г. Новосибирск, ул. Добрая, д. 15</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="data.html">Наши проекты</a></li>
+                        <li><a href="dashboard.html">Панель управления</a></li>
+                        <li><a href="auth.html">Вход/Регистрация</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Благотворительный фонд "Доброе сердце". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+
+    <script src="js/app.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                firebase.auth().onAuthStateChanged(function(user) {
+                    if (user) {
+                        const loginLink = document.querySelector('.btn-login');
+                        if (loginLink) {
+                            loginLink.textContent = user.displayName || 'Профиль';
+                            loginLink.href = 'dashboard.html';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

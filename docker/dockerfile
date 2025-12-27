@@ -1,0 +1,21 @@
+# Dockerfile
+# Используем легкий образ Node.js
+FROM node:18-alpine AS build
+
+# Устанавливаем рабочую директорию
+WORKDIR /app
+
+# Копируем package.json и package-lock.json
+COPY package*.json ./
+
+# Устанавливаем зависимости
+RUN npm install --only=production
+
+# Копируем исходный код
+COPY . .
+
+# Экспонируем порт
+EXPOSE 8080
+
+# Запускаем простой HTTP сервер
+CMD ["npx", "serve", "-s", ".", "-l", "8080"]
